@@ -18,7 +18,29 @@ Assert.IsTrue(this.Target.Contains("bsp_postcode"));
 Assert.AreEqual(this.Target["bsp_postcode"], expectedPostcode);
 ```
 
-### Example 2 - Asserting that certain things have happened
+### Example 2.1 - Asserting that the new state has some properties
+The Arrange / Act / Assert is based on the state based paradigm. Most of the cases it will be enough to just query the context at the end of the test execution to assert that the expected output is the desired output. 
+
+**Assert that a particular entity record is created or with some given attributes**
+```c#
+//Assert that at at least one Account record should exist
+Assert.Equal(1, fakeContext.CreateQuery<Account>().ToList());
+//Assert that at least one account exists with name "Microsoft"
+Assert.Equal("Microsoft", fakeContext.CreateQuery<Account>().FirstOrDefault().Name);
+
+//Or a more compact version if you want to assert both things:
+var accounts = fakeContext.CreateQuery<Account>().ToList();
+Assert.Equal(1, accounts.Count);
+Assert.Equal("Microsoft", accounts[0].Name);
+```
+
+By doing that, and given that FakeXrmEasy automatically mocks queries and most methods, you can essentially do data driven unit tests in a really easy way, which is a testing model which really matches CRM development model, as in CRM pretty much is around entities (plugins, workflows, codeactivities, ... even Business Processes are saved as entities! :)).
+
+However, there will be cases that given the complexity of the system under test, you'll need to go deeper, to, for example, check how exactly methods were called. 
+
+Let's say you have a method to Update an entity record, but you want to make sure it is called only once and only if the value is gonna change, to avoid filling up the audit history, for example. In those cases, you can still take advantage of FakeItEasy directly. Please refer to the examples below:
+
+### Example 2.2 - Asserting that certain things have happened
 This is where the value of a mocking framework like fakeItEasy really comes through. Mocked objects register all method calls made during a Unit Test and we can then use this to assert that certain calls have been made, or not made. We can specify how many times they should have occurred, and with which parameter values.
 
 **Assert that a particular method was called**
