@@ -62,3 +62,18 @@ A.CallTo(() => service.Create(A<Entity>.That.Matches(a => a["name"].ToString() =
 // Associate method has been called once, for the relationship "teamroles_association", no matter what other parameters were used
 A.CallTo(() => this.Service.Associate(A<String>._, A<Guid>._, A<Relationship>.That.Matches(q => q.SchemaName == "teamroles_association"), A<EntityReferenceCollection>._)).MustHaveHappened(Repeated.Exactly.Once);
 ```
+
+**Assert that a particular method was called a certain number of times**
+
+```c#
+// Create method must have been called twice
+A.CallTo(() => service.Create(A<Entity>._)).MustHaveHappened(Repeated.Exactly.Twice);
+
+// Create method must have been called at least twice
+A.CallTo(() => service.Create(A<Entity>._)).MustHaveHappened(Repeated.AtLeast.Twice);
+
+// Create method must have been called exactly 10 times
+A.CallTo(() => service.Create(A<Entity>._)).MustHaveHappened(Repeated.Exactly.Times(10));
+```
+
+
