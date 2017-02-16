@@ -36,6 +36,10 @@ Assert.Equal("Microsoft", accounts[0].Name);
 
 By doing that, and given that FakeXrmEasy automatically mocks queries and most methods, you can essentially do data driven unit tests in a really easy way, which is a testing model which really matches CRM development model, as in CRM pretty much is around entities (plugins, workflows, codeactivities, ... even Business Processes are saved as entities! :)).
 
+One of the most valuable things FakeXrmEasy brings to the table is the possibility of unit testing queries, with all their associated joins, condition expressions, orders, etc, plus the ability to have also crm messages implemented which alter the state of the database, and so FakeXrmEasy emulates such behaviors with the In-Memory database.
+
+For a comparison please check : https://dynamicsvalue.com/blog/fake-xrm-easy-versus-other-frameworks
+
 However, there will be cases that given the complexity of the system under test, you'll need to go deeper, to, for example, check how exactly methods were called. 
 
 Let's say you have a method to Update an entity record, but you want to make sure it is called only once and only if the value is gonna change, to avoid filling up the audit history, for example. In those cases, you can still take advantage of FakeItEasy directly. Please refer to the examples below:
