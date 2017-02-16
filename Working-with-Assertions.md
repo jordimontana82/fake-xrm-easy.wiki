@@ -21,10 +21,10 @@ Assert.AreEqual(this.Target["bsp_postcode"], expectedPostcode);
 ### Example 2.1 - Asserting that the new state has some properties
 The Arrange / Act / Assert is based on the state based paradigm. Most of the cases it will be enough to just query the context at the end of the test execution to assert that the expected output is the desired output. 
 
-**Assert that a particular entity record is created or with some given attributes**
+**Assert that a particular entity record is created or with some attributes**
 ```c#
 //Assert that at at least one Account record should exist
-Assert.Equal(1, fakeContext.CreateQuery<Account>().ToList());
+Assert.Equal(1, fakeContext.CreateQuery<Account>().Count());
 //Assert that at least one account exists with name "Microsoft"
 Assert.Equal("Microsoft", fakeContext.CreateQuery<Account>().FirstOrDefault().Name);
 
